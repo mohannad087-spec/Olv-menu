@@ -4655,6 +4655,20 @@
       "available": true,
       "hallPrice": 0.75,
       "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mws61jmh-mws6b6st.jpg"
+    },
+    {
+      "id": "card-mx1ibjmx",
+      "cat": "breakfast",
+      "subcat": "ساندويش تيركي توست",
+      "subcatAr": "ساندويش تيركي توست",
+      "subcatEn": "ساندويش تيركي توست",
+      "ar": "ساندويش تيركي توست",
+      "en": "ساندويش تيركي توست",
+      "descAr": "",
+      "descEn": "",
+      "price": 0.5,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
