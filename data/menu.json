@@ -4683,7 +4683,8 @@
       "descEn": "",
       "price": 1.75,
       "tags": [],
-      "available": true
+      "available": true,
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mx6drw2m-mx6dvizs.jpg"
     }
   ],
   "shishaOptions": {
