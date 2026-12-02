@@ -4670,6 +4670,20 @@
       "tags": [],
       "available": true,
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBkJYx-zqCcJ8fteRlM-CtZftPKy6FydG1LQg0v4b37Q&s=10"
+    },
+    {
+      "id": "card-mx6drw2m",
+      "cat": "sandwiches",
+      "subcat": "شاورما",
+      "subcatAr": "شاورما",
+      "subcatEn": "شاورما",
+      "ar": "شاورما OLV",
+      "en": "شاورما OLV",
+      "descAr": "",
+      "descEn": "",
+      "price": 1.75,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
