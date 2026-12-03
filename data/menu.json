@@ -1418,17 +1418,16 @@
       "en": "Plain Avocado",
       "descAr": "",
       "descEn": "",
-      "price": 1.5,
+      "price": 2,
       "tags": [
         "veg"
       ],
       "available": true,
       "large": {
-        "price": 2,
+        "price": 3,
         "hallPrice": 2.5
       },
-      "image": "assets/photos/avocado-plain.webp",
-      "hallPrice": 2
+      "image": "assets/photos/avocado-plain.webp"
     },
     {
       "id": "avocado-cream-honey",
