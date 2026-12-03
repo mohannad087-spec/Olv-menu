@@ -23,6 +23,8 @@ h1{font:700 26px var(--display);margin:8px 0 4px}
 .th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
 .th.on{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
 .th .nm{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .vb{position:absolute;top:4px;inset-inline-end:4px;background:var(--primary);color:var(--on-primary);font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;pointer-events:none}
+.th video{background:#000;pointer-events:none}
 .th .x{position:absolute;top:4px;inset-inline-start:4px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:50%;width:26px;height:26px;font-size:16px;line-height:1}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .btn{padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-decoration:none}
@@ -83,7 +85,7 @@ function ensureCfg(id){
   return state.screens[id];
 }
 
-function thumb(b){return b.type==='video'?'<video src="'+esc(b.url)+'#t=0.5" muted playsinline preload="metadata"></video>':'<img src="'+esc(b.url)+'" alt="">'}
+function thumb(b){return b.type==='video'?'<video src="'+esc(b.url)+'" muted loop autoplay playsinline preload="auto" disablepictureinpicture></video><span class="vb">فيديو ▶</span>':'<img src="'+esc(b.url)+'" alt="">'}
 function render(){
   $('screens').innerHTML=SCREENS.map(function(s){
     var c=ensureCfg(s.id);
@@ -95,8 +97,10 @@ function render(){
     return '<div class="card"><h2>'+esc(s.name)+'</h2><div class="id">'+esc(s.note)+'</div>'+body+'</div>';
   }).join('');
   $('lib').innerHTML=state.banners.length?state.banners.map(function(b){return '<div class="th">'+thumb(b)+'<span class="nm">'+esc(b.name)+'</span><button class="x" data-del="'+b.id+'" aria-label="حذف">×</button></div>'}).join(''):'<div class="empty">ما في صور بعد.</div>';
+  playThumbs();
 }
 
+function playThumbs(){Array.prototype.forEach.call(document.querySelectorAll('.th video'),function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})}
 document.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;
   if(b.dataset.del){
