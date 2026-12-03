@@ -4683,6 +4683,20 @@
       "tags": [],
       "available": true,
       "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mx6drw2m-mx6dvizs.jpg"
+    },
+    {
+      "id": "card-mx7x8j1i",
+      "cat": "cold",
+      "subcat": "كود ريد",
+      "subcatAr": "كود ريد",
+      "subcatEn": "كود ريد",
+      "ar": "كود ريد",
+      "en": "كود ريد",
+      "descAr": "",
+      "descEn": "",
+      "price": 1.75,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
