@@ -55,7 +55,8 @@ body{font-size:16px}
 .offer .txt{flex:1;display:flex;flex-direction:column;gap:18px;align-items:flex-start;justify-content:center}
 .banner{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .banner:before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover;filter:blur(40px) saturate(1.2) brightness(.8)}
-.banner img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.banner img,.banner video{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.banner.vid{background:#000}.banner.vid:before{display:none}
 .offer .was{font:500 40px var(--font);color:var(--ink2)}
 .offer .photo{display:grid;gap:16px;background:none;box-shadow:none;min-height:0;overflow:visible}
 .offer .photo img{width:100%;height:100%;min-height:0;object-fit:cover}
@@ -138,7 +139,7 @@ function activeOffers(){var t=today();return OFFERS.filter(function(o){return!o.
 var slides=[],cur=-1,timer=null,t0=performance.now(),sig='';
 
 function build(DATA){
-  if(CFG&&CFG.configured&&CFG.mode==='banner'&&CFG.banner&&!badBanner[CFG.banner])return [{offer:{banner:CFG.banner,title:'banner'}}];
+  if(CFG&&CFG.configured&&CFG.mode==='banner'&&CFG.banner&&!badBanner[CFG.banner])return [{offer:{banner:CFG.banner,title:'banner',video:CFG.bannerType==='video'}}];
   var out=[];
   DATA.categories.forEach(function(c,ci){
     if(!inMode(c.id)||(MODE==='drinks'&&c.id==='popular'))return;
@@ -161,6 +162,15 @@ function slideEl(s){
   var el=document.createElement('section');el.className='slide';
   if(s.offer){
     var o=s.offer;
+    if(o.banner&&o.video){el.style.padding='0';
+      el.innerHTML='<div class="banner vid"><video muted loop autoplay playsinline preload="auto" src="'+esc(o.banner)+'"></video></div>';
+      var v=el.querySelector('video');v.muted=true;
+      var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};
+      v.addEventListener('canplay',go);
+      // لو التلفزيون ما قدر يشغّل الفيديو (كودك غير مدعوم أو الملف انحذف) بنرجع للمنيو بدل شاشة سودا
+      v.addEventListener('error',function(){badBanner[o.banner]=1;setTimeout(function(){delete badBanner[o.banner];sig='';load(false)},120000);sig='';load(false)});
+      v.addEventListener('pause',function(){if(!document.hidden)go()});
+      setTimeout(go,300);return el}
     if(o.banner){el.style.padding='0';el.innerHTML='<div class="banner" style="--bg:url('+esc(o.banner)+')"><img src="'+esc(o.banner)+'" alt="'+esc(o.title)+'"></div>';
       el.querySelector('img').onerror=function(){badBanner[o.banner]=1;setTimeout(function(){delete badBanner[o.banner];sig='';load(false)},120000);sig='';load(false)};return el}
     var ph=o.images.map(function(u){return '<img src="'+esc(u)+'" alt="">'}).join('');

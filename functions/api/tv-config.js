@@ -1,6 +1,6 @@
 import { checkKey } from '../_lib/keys.js';
 import { readCookie, verify } from '../_lib/gate.js';
-import { loadState, saveScreens, listBanners, addBanner, deleteBanner, bannerUrl } from '../_lib/tv.js';
+import { loadState, saveScreens, listBanners, addBanner, deleteBanner, bannerUrl, bannerType, startVideo, addVideoChunk, finishVideo } from '../_lib/tv.js';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -29,7 +29,7 @@ export async function onRequest(context) {
       const id = String(url.searchParams.get('screen') || '').toLowerCase();
       const s = st.screens[id];
       if (!s) return json({ ok: true, configured: false });
-      return json({ ok: true, configured: true, mode: s.mode, show: s.show, banner: s.banner ? bannerUrl(s.banner) : null, v: st.updatedAt });
+      return json({ ok: true, configured: true, mode: s.mode, show: s.show, banner: s.banner ? bannerUrl(s.banner) : null, bannerType: s.banner ? await bannerType(db, s.banner) : null, v: st.updatedAt });
     }
     if (request.method === 'POST') {
       if (!(await isAdmin(request, env))) return json({ ok: false, error: 'Admin access required.' }, 403);
@@ -38,6 +38,9 @@ export async function onRequest(context) {
       try { p = await request.json(); } catch { return json({ ok: false, error: 'Invalid JSON body.' }, 400); }
       try {
         if (p.addBanner) return json({ ok: true, banner: await addBanner(db, p.addBanner.name, p.addBanner.dataUrl) });
+        if (p.videoStart) return json({ ok: true, ...(await startVideo(db, p.videoStart.name, p.videoStart.mime, p.videoStart.size)) });
+        if (p.videoChunk) { await addVideoChunk(db, p.videoChunk.id, p.videoChunk.idx, p.videoChunk.data); return json({ ok: true }); }
+        if (p.videoFinish) return json({ ok: true, ...(await finishVideo(db, p.videoFinish.id, p.videoFinish.size)) });
         if (p.deleteBanner) { await deleteBanner(db, p.deleteBanner); return json({ ok: true }); }
         if (p.screens) return json({ ok: true, ...(await saveScreens(db, p.screens)) });
       } catch (e) { return json({ ok: false, error: e.message }, 400); }
