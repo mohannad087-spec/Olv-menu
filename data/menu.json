@@ -2303,12 +2303,11 @@
       "en": "Cheesecake",
       "descAr": "تشيزكيك كريمي مع صوص حسب التوفر",
       "descEn": "Creamy cheesecake with sauce, subject to availability",
-      "price": 2,
+      "price": 2.5,
       "tags": [
         "veg"
       ],
       "image": "assets/photos/cheesecake.webp",
-      "hallPrice": 2.5,
       "available": true,
       "popular": false,
       "optionProfile": "cake"
