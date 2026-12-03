@@ -2416,12 +2416,11 @@
       "en": "Lotus Cake",
       "descAr": "",
       "descEn": "",
-      "price": 1.75,
+      "price": 2,
       "tags": [
         "veg"
       ],
       "available": true,
-      "hallPrice": 2.25,
       "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/lotus-cake-mvqf2tkw.jpg"
     },
     {
