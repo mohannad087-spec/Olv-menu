@@ -4528,7 +4528,7 @@
       "descEn": "",
       "price": 0.45,
       "tags": [],
-      "available": true,
+      "available": false,
       "source": "stock",
       "hallPrice": 0.75,
       "inGroup": "grp-1tyb99c"
@@ -4545,7 +4545,7 @@
       "descEn": "",
       "price": 0.25,
       "tags": [],
-      "available": true,
+      "available": false,
       "source": "stock-group",
       "variants": [
         {
@@ -4553,7 +4553,7 @@
           "ar": "كيفا غازي",
           "en": "كيفا غازي",
           "price": 0.45,
-          "available": true
+          "available": false
         },
         {
           "id": "stk-288ce4d3034b",
