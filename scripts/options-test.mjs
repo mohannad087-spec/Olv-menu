@@ -27,6 +27,6 @@ t('ماء بدون خيارات', customProblem(by('ماء 500 مل'), { extras:
 const pep = by('بيبسي');
 const vo = (mode, extras) => verifyOrderItems([{ id: pep.id, qty: 2, custom: { extras } }], menu, mode).total;
 t('بيبسي بدون كاسة ثلج 0.60', Math.abs(vo('takeaway', []) - 0.6) < 1e-9 ? '' : 'x', true);
-t('بيبسي + كاسة ثلج x2 = 1.60 (نص دينار لكل وحدة)', Math.abs(vo('takeaway', ['ثلج مع كاسة']) - 1.6) < 1e-9 ? '' : String(vo('takeaway', ['ثلج مع كاسة'])), true);
-t('بالصالة الكاسة 0.5 بدون رسم الصالة', Math.abs(vo('hall', ['ثلج مع كاسة']) - vo('hall', []) - 1) < 1e-9 ? '' : 'x', true);
+t('بيبسي + كاسة ثلج = نفس السعر (الكاسة مجانية، السعر من بطاقة المادة فقط)', Math.abs(vo('takeaway', ['ثلج مع كاسة']) - vo('takeaway', [])) < 1e-9 ? '' : String(vo('takeaway', ['ثلج مع كاسة'])), true);
+t('بالصالة الكاسة مجانية بدون رسم الصالة', Math.abs(vo('hall', ['ثلج مع كاسة']) - vo('hall', [])) < 1e-9 ? '' : 'x', true);
 process.exit(failed ? 1 : 0);

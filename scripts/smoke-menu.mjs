@@ -198,13 +198,15 @@ await scenario('اختيار واحد فقط من كل مجموعة', { saved: '
   ok(await get(page, 'JSON.stringify(currentCustom.options)') === '["سكر وسط"]', 'اختيار سكر ثاني بيبدّل الأول');
 });
 
-await scenario('كاسة ثلج للمشروب الغازي بنص دينار', { saved: 'takeaway' }, async (page, ok) => {
+await scenario('كاسة ثلج للمشروب الغازي مجانية (السعر من بطاقة المادة فقط)', { saved: 'takeaway' }, async (page, ok) => {
   await enter(page); await pick(page, 'takeaway');
   await page.evaluate((id) => openCustomize(id), byName('بيبسي').id); await page.waitForTimeout(400);
+  const before = await get(page, "document.getElementById('addCustomizedBtn').textContent");
   await page.click('button.option[onclick*="extras"]');
-  ok((await get(page, "document.getElementById('addCustomizedBtn').textContent")).includes('0.80') || (await get(page, "document.getElementById('addCustomizedBtn').textContent")).includes('0.8'), 'زر الإضافة بيعرض 0.80');
+  const after = await get(page, "document.getElementById('addCustomizedBtn').textContent");
+  ok(before === after, 'السعر ما بتغيّر بإضافة الكاسة');
   await page.evaluate(() => addCustomized()); await page.waitForTimeout(300);
-  ok(await get(page, "cartItems[0].extra") === 0.5, 'extra = 0.5 بالسلة');
+  ok(await get(page, "cartItems[0].extra") === 0, 'extra = 0 بالسلة');
 });
 
 menu.settings.delivery = { zones: [{ id: 'z1', ar: 'منطقة تجريبية', en: 'Test area', fee: 1.5 }], minOrder: 3, freeOver: 0, etaMin: 40, etaMax: 50 };
