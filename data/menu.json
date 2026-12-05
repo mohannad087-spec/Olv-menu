@@ -4697,6 +4697,21 @@
       "price": 1.75,
       "tags": [],
       "available": true
+    },
+    {
+      "id": "card-mxahnha0",
+      "cat": "popular",
+      "subcat": "كول سلو",
+      "subcatAr": "كول سلو",
+      "subcatEn": "كول سلو",
+      "ar": "كول سلو",
+      "en": "كول سلو",
+      "descAr": "",
+      "descEn": "",
+      "price": 1,
+      "tags": [],
+      "available": true,
+      "hallPrice": 1.5
     }
   ],
   "shishaOptions": {
