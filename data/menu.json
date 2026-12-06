@@ -4712,6 +4712,62 @@
       "tags": [],
       "available": true,
       "hallPrice": 1.5
+    },
+    {
+      "id": "card-mxbua6jh",
+      "cat": "cold",
+      "subcat": "ايس كلاود لاتيه",
+      "subcatAr": "ايس كلاود لاتيه",
+      "subcatEn": "iced cloud late",
+      "ar": "ايس كلاود لاتيه",
+      "en": "iced cloud late",
+      "descAr": "",
+      "descEn": "",
+      "price": 3,
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "card-mxbuaaj7",
+      "cat": "cold",
+      "subcat": "ايس كلاود لاتيه",
+      "subcatAr": "ايس كلاود لاتيه",
+      "subcatEn": "iced cloud late",
+      "ar": "ايس كلاود لاتيه",
+      "en": "iced cloud late",
+      "descAr": "",
+      "descEn": "",
+      "price": 3,
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "card-mxbuago2",
+      "cat": "cold",
+      "subcat": "ايس كلاود لاتيه",
+      "subcatAr": "ايس كلاود لاتيه",
+      "subcatEn": "iced cloud late",
+      "ar": "ايس كلاود لاتيه",
+      "en": "iced cloud late",
+      "descAr": "",
+      "descEn": "",
+      "price": 3,
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "card-mxbubfrn",
+      "cat": "popular",
+      "subcat": "ايس كلاود لاتيه",
+      "subcatAr": "ايس كلاود لاتيه",
+      "subcatEn": "ايس كلاود لاتيه",
+      "ar": "ايس كلاود لاتيه",
+      "en": "ايس كلاود لاتيه",
+      "descAr": "",
+      "descEn": "",
+      "price": 3,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
