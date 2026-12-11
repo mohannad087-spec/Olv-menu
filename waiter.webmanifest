@@ -1,0 +1,16 @@
+{
+  "name": "OLV — الويتر",
+  "short_name": "OLV ويتر",
+  "description": "شاشة الويتر: تشتغل حتى بدون إنترنت",
+  "start_url": "/waiter.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1d1b18",
+  "theme_color": "#1d1b18",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/assets/olv-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/olv-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+  ]
+}
