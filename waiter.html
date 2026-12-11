@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1d1b18">
 <title>OLV — طلب الموظفين</title>
+<link rel="manifest" href="waiter.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 
 <link rel="preload" href="assets/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/olv-theme.css?v=b2"><link rel="stylesheet" href="assets/olv-staff.css?v=1"><script>(function(){try{var h=Number(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Amman",hour:"2-digit",hourCycle:"h23"}).format(new Date())),l=h>=6&&h<18;document.documentElement.dataset.olvTheme=l?"light":"dark";document.addEventListener("DOMContentLoaded",function(){document.body.classList.toggle("olv-light",l)});var m=document.querySelector("meta[name=theme-color]");if(m)m.content=l?"#efede9":"#1d1b18"}catch(e){}})()</script>
 <style>*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font)}
@@ -63,6 +65,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .empty{text-align:center;padding:40px;color:var(--ink2);border:1px dashed var(--line);border-radius:var(--r)}
 .toast{position:fixed;z-index:1000;left:50%;bottom:90px;transform:translate(-50%,12px);opacity:0;background:var(--ink);color:var(--ground);padding:12px 16px;border-radius:12px;font-size:14px;pointer-events:none;transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+#offBar{display:none;position:sticky;top:0;z-index:997;background:#8a5a00;color:#fff;text-align:center;font-weight:700;padding:10px;font-size:14px}
 #soundWarn{display:none;position:sticky;top:0;z-index:998;background:#b3261e;color:#fff;text-align:center;font-weight:700;padding:12px;cursor:pointer}
 #callOv{display:none;position:fixed;inset:0;z-index:2000;background:#b3261e;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;animation:callFlash .6s steps(2) infinite}
 #callOv .big{font-size:clamp(90px,28vw,220px);font-weight:900;line-height:1}
@@ -104,6 +107,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 <div style="text-align:center;padding:16px 0 6px;font-size:12px;color:var(--ink2)">© 2026 OLV. جميع الحقوق محفوظة.</div>
 </div>
 
+<div id="offBar"></div>
 <div id="soundWarn" onclick="ensureAudio();checkSound()">🔕 الصوت متوقف — المس هون لتشغيل رنين الطلبات</div>
 <div id="callOv"><div class="lbl" id="callLbl"></div><div class="big" id="callNum"></div><div class="lbl" id="callSub"></div><button onclick="ackCall()">فتحت الطلب</button></div>
 <div id="alertStack"></div>
@@ -219,7 +223,7 @@ async function init(){
   document.addEventListener('click',ensureAudio);document.addEventListener('touchend',ensureAudio,{passive:true});
   setInterval(()=>{ensureAudio();checkSound()},3000);setInterval(ringLoop,3000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){ensureAudio();keepAwake();loadReqs();loadMine()}});
-  keepAwake();
+  keepAwake();updateOffBar();flushQueue();warmImages();
   try{if('Notification'in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
 }
 
@@ -329,6 +333,56 @@ function hideCart(){$('cartOverlay').classList.remove('open')}
 function closeCart(){if($('cartOverlay').classList.contains('open')&&!olvLayerBack())hideCart()}
 function cartQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);updateCartBar();openCart()}
 
+// ===== العمل بدون إنترنت: الطلب يتخزّن على التابلت وينبعث تلقائياً أول ما يرجع النت (نفس مفتاح idempotency فما بينكرر) =====
+const QKEY='olv-offline-orders';
+function qGet(){try{return JSON.parse(localStorage.getItem(QKEY)||'[]')}catch(e){return[]}}
+function qSet(q){try{localStorage.setItem(QKEY,JSON.stringify(q))}catch(e){}updateOffBar()}
+const isNetErr=e=>e instanceof TypeError||!navigator.onLine;
+function updateOffBar(){
+  const n=qGet().length,off=!navigator.onLine,b=$('offBar');
+  if(!b)return;
+  b.style.display=off||n?'block':'none';
+  b.textContent=(off?'📴 ما في إنترنت — الصفحة شغّالة والطلبات بتنحفظ وبتنبعث لحالها':'🔄 جاري إرسال الطلبات المحفوظة')+(n?` (${n} بالانتظار)`:'');
+}
+let flushing=false;
+async function flushQueue(){
+  if(flushing||!staffKey||!navigator.onLine)return;
+  flushing=true;
+  try{
+    let q=qGet();
+    while(q.length){
+      const o=q[0];
+      try{
+        const res=await api('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o.body)});
+        if(o.reqId){try{await api('/api/table-requests',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.reqId,status:'done',orderId:res.order&&res.order.id})})}catch(e){}}
+        q=qGet().filter(x=>x.body.idempotencyKey!==o.body.idempotencyKey);qSet(q);
+        showToast('انبعت طلب طاولة '+o.body.table+' المحفوظ');
+      }catch(e){
+        if(isNetErr(e))break;
+        // السيرفر رفض الطلب (مش مشكلة نت): ما نعلّق الباقي، نشيله ونبلّغ الويتر
+        q=qGet().filter(x=>x.body.idempotencyKey!==o.body.idempotencyKey);qSet(q);
+        showToast('تعذّر إرسال طلب طاولة '+o.body.table+': '+e.message);
+      }
+    }
+  }finally{flushing=false;updateOffBar();loadMine()}
+}
+window.addEventListener('online',()=>{updateOffBar();flushQueue();loadReqs()});
+window.addEventListener('offline',updateOffBar);
+setInterval(flushQueue,10000);
+// تنزيل صور المنيو بالخلفية مرة باليوم عشان تنعرض بدون نت (الـservice worker بيخزّنها)
+async function warmImages(){
+  try{
+    if(!navigator.onLine||!DATA||!('serviceWorker'in navigator))return;
+    const last=Number(localStorage.getItem('olv-warm')||0);if(Date.now()-last<864e5)return;
+    const urls=[...new Set(DATA.items.map(i=>i.image).filter(Boolean))];
+    for(let k=0;k<urls.length;k+=4){
+      if(!navigator.onLine)return;
+      await Promise.all(urls.slice(k,k+4).map(u=>fetch(u,u.startsWith('http')?{mode:'no-cors'}:{}).catch(()=>{})));
+    }
+    localStorage.setItem('olv-warm',String(Date.now()));
+  }catch(e){}
+}
+
 async function submitOrder(){
   if(!cart.length){showToast('السلة فارغة');return}
   const table=$('tableNum').value.trim();
@@ -336,14 +390,21 @@ async function submitOrder(){
   const total=cart.reduce((a,x)=>a+x.price*x.qty,0);
   const text=cart.map(x=>`${x.label} × ${x.qty}`).join('\n')+`\nالمجموع: ${money(total)}`;
   const phone=$('tablePhone').value.trim();
+  if(!orderIdempotencyKey)orderIdempotencyKey=crypto.randomUUID();
+  const body={mode:'hall',table,phone,name:pendingName,waiter:waiterName,notes:$('orderNotes').value.trim(),items:cart,total,text,idempotencyKey:orderIdempotencyKey};
+  const reset=()=>{cart=[];orderIdempotencyKey='';$('tableNum').value='';$('tablePhone').value='';$('orderNotes').value='';updateCartBar();closeCart()};
   try{
-    if(!orderIdempotencyKey)orderIdempotencyKey=crypto.randomUUID();
-    const res=await api('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'hall',table,phone,name:pendingName,waiter:waiterName,notes:$('orderNotes').value.trim(),items:cart,total,text,idempotencyKey:orderIdempotencyKey})});
+    const res=await api('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
     if(pendingReq){try{await api('/api/table-requests',{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({id:pendingReq,status:'done',orderId:res.order&&res.order.id})})}catch(e){}pendingReq=null;pendingName='';loadReqs()}
-    cart=[];orderIdempotencyKey='';$('tableNum').value='';$('tablePhone').value='';$('orderNotes').value='';
-    updateCartBar();closeCart();showToast('تم إرسال الطلب');
+    reset();showToast('تم إرسال الطلب');
     loadMine();
-  }catch(e){showToast(e.message)}
+  }catch(e){
+    if(isNetErr(e)){
+      const q=qGet();if(!q.some(x=>x.body.idempotencyKey===body.idempotencyKey))q.push({body,reqId:pendingReq||''});
+      qSet(q);pendingReq=null;pendingName='';
+      reset();showToast('ما في نت — انحفظ الطلب وبينبعث تلقائياً');
+    }else showToast(e.message);
+  }
 }
 
 function showTab(t,fromBack){
@@ -421,7 +482,7 @@ async function loadMine(){
     if(newlyReady.length)notifyReady(newlyReady);
     if($('mineTab').style.display==='none')return;
     $('mineList').innerHTML=mine.length?mine.map(o=>`<div class="oc"><div class="head"><span>#${o.number}</span><span>${o.table?'طاولة '+o.table:''}</span></div><div class="tm">${new Date(o.createdAt).toLocaleTimeString('ar-JO')}</div><span class="badge b-${o.status}">${names[o.status]||o.status}</span></div>`).join(''):'<div class="empty">ما في طلبات إلك بعد.</div>';
-  }catch(e){if($('mineTab').style.display!=='none')$('mineList').innerHTML=`<div class="empty">${e.message}</div>`}
+  }catch(e){if($('mineTab').style.display!=='none')$('mineList').innerHTML=`<div class="empty">${e instanceof TypeError?'ما في اتصال — بتظهر الطلبات أول ما يرجع النت':e.message}</div>`}
 }
 
 (function(){
