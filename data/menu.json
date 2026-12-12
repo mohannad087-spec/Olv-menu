@@ -5020,6 +5020,20 @@
       "price": 3,
       "tags": [],
       "available": true
+    },
+    {
+      "id": "card-mxka1566",
+      "cat": "popular",
+      "subcat": "تجديد راس سلوم",
+      "subcatAr": "تجديد راس سلوم",
+      "subcatEn": "تجديد راس سلوم",
+      "ar": "تجديد راس سلوم",
+      "en": "تجديد راس سلوم",
+      "descAr": "",
+      "descEn": "",
+      "price": 1,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
