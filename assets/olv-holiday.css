@@ -1,0 +1,38 @@
+/* زينة الأعياد (كريسماس + رأس السنة). زينة بس: ما بتغيّر أي سلوك للطلب.
+   بتشتغل لما يكون <html data-olv-holiday="on"> (assets/olv-holiday.js بيحدد التاريخ). */
+
+html[data-olv-holiday="on"]{--xm-red:#d6334a;--xm-green:#1f9d6b;--xm-gold:#ffc857;--xm-ice:#bfe3ff}
+
+/* ثلج: كانفس ثابت فوق الصفحة وتحت النوافذ */
+.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:330}
+
+/* سلسلة أضواء على أعلى الشاشة */
+.xm-lights{position:fixed;top:0;left:0;right:0;height:30px;pointer-events:none;z-index:331;display:flex;justify-content:space-around;
+  padding:0 6px;direction:ltr}
+.xm-lights:before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:26px;border-bottom:2px solid color-mix(in srgb,var(--ink) 38%,transparent);border-radius:0 0 50% 50% / 0 0 100% 100%}
+.xm-bulb{position:relative;width:9px;height:13px;margin-top:9px;border-radius:50% 50% 55% 55%;background:var(--c);
+  box-shadow:0 0 8px 2px var(--c);animation:xmTwinkle 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.xm-bulb:before{content:"";position:absolute;left:50%;top:-5px;width:5px;height:5px;margin-left:-2.5px;border-radius:1px;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.xm-bulb:nth-child(4n+1){--c:var(--xm-red)}.xm-bulb:nth-child(4n+2){--c:var(--xm-gold)}
+.xm-bulb:nth-child(4n+3){--c:var(--xm-green)}.xm-bulb:nth-child(4n){--c:var(--xm-ice)}
+.xm-bulb:nth-child(odd){margin-top:13px}
+@keyframes xmTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.88)}}
+
+/* تهنئة على شاشة الترحيب */
+.xm-greet{display:inline-flex;align-items:center;gap:8px;margin:0 auto 12px;padding:7px 16px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(214,51,74,.92),rgba(160,28,60,.92));color:#fff;font:600 14px/1.4 var(--font);
+  box-shadow:0 8px 22px rgba(214,51,74,.35),inset 0 1px 0 rgba(255,255,255,.35);animation:xmIn .9s cubic-bezier(.22,1,.36,1) both .5s}
+.xm-greet svg{width:18px;height:18px;flex:none;fill:var(--xm-gold)}
+@keyframes xmIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+
+/* شريط التهنئة تحت الشعار في الصفحة الرئيسية */
+.xm-strip{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;padding:7px 14px;max-width:max-content;
+  border-radius:999px;font:600 13px/1.4 var(--font);color:var(--ink);background:var(--glass,rgba(255,255,255,.1));
+  border:1px solid color-mix(in srgb,var(--xm-red) 45%,var(--glass-line,transparent))}
+.xm-strip svg{width:16px;height:16px;fill:var(--xm-gold);flex:none}
+:root[data-olv-theme="light"] .xm-strip svg{fill:#d99a00}
+
+/* لمسة حمراء على الشعار: شارة صغيرة */
+html[data-olv-holiday="on"] .mode-chip{border-color:color-mix(in srgb,var(--xm-red) 40%,transparent)}
+
+@media (prefers-reduced-motion:reduce){.xm-bulb{animation:none}.xm-greet{animation:none}.xm-snow{display:none}}
