@@ -4515,7 +4515,8 @@
       "descEn": "",
       "price": 0.75,
       "tags": [],
-      "available": true
+      "available": true,
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mwc1eqg2-mxvrxxpf.jpg"
     },
     {
       "id": "stk-65f04661b529",
