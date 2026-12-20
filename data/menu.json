@@ -4769,7 +4769,8 @@
       "price": 3,
       "tags": [],
       "available": true,
-      "hallPrice": 3.5
+      "hallPrice": 3.5,
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mxvrg8q2-mxvrsbbi.jpg"
     },
     {
       "id": "card-mxvrhtik",
