@@ -4754,6 +4754,21 @@
       "price": 1,
       "tags": [],
       "available": true
+    },
+    {
+      "id": "card-mxvrg8q2",
+      "cat": "cakes",
+      "subcat": "رفايلو كيك",
+      "subcatAr": "رفايلو كيك",
+      "subcatEn": "رفايلو كيك",
+      "ar": "رفايلو كيك",
+      "en": "رفايلو كيك",
+      "descAr": "",
+      "descEn": "",
+      "price": 3,
+      "tags": [],
+      "available": true,
+      "hallPrice": 3.5
     }
   ],
   "shishaOptions": {
