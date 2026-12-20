@@ -2543,12 +2543,12 @@
       "en": "London Cake",
       "descAr": "",
       "descEn": "",
-      "price": 2,
+      "price": 2.5,
       "tags": [
         "veg"
       ],
       "available": true,
-      "hallPrice": 2.5,
+      "hallPrice": 3,
       "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/london-cake-mvqk0qwk.jpg",
       "popular": false
     },
