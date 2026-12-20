@@ -4442,7 +4442,8 @@
       "available": true,
       "meal": {
         "price": 3.5
-      }
+      },
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mvzezuvv-mxvrufoy.jpg"
     },
     {
       "id": "card-mw0hly7z",
