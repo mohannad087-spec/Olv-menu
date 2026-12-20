@@ -4711,7 +4711,8 @@
       "price": 1,
       "tags": [],
       "available": true,
-      "hallPrice": 1.5
+      "hallPrice": 1.5,
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mxahnha0-mxvrs5ou.jpg"
     },
     {
       "id": "card-mxbuaaj7",
