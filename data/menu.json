@@ -4726,7 +4726,8 @@
       "descEn": "",
       "price": 3,
       "tags": [],
-      "available": true
+      "available": true,
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mxbuaaj7-mxvrsl16.jpg"
     },
     {
       "id": "card-mxjfip8l",
