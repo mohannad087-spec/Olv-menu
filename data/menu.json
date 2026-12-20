@@ -4208,7 +4208,8 @@
       "tags": [],
       "available": true,
       "hallPrice": 1,
-      "optionProfile": "coffeeMilk"
+      "optionProfile": "coffeeMilk",
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mvq9jump-mxvruwoz.jpg"
     },
     {
       "id": "card-mvq9yxby",
