@@ -4783,6 +4783,20 @@
       "price": 3,
       "tags": [],
       "available": true
+    },
+    {
+      "id": "card-mxvrnluk",
+      "cat": "cakes",
+      "subcat": "براونيز كيك",
+      "subcatAr": "براونيز كيك",
+      "subcatEn": "براونيز كيك",
+      "ar": "براونيز كيك",
+      "en": "براونيز كيك",
+      "descAr": "",
+      "descEn": "",
+      "price": 2,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
