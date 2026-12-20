@@ -4741,7 +4741,8 @@
       "descEn": "",
       "price": 3,
       "tags": [],
-      "available": true
+      "available": true,
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/card-mxjfip8l-mxvruaj4.jpg"
     },
     {
       "id": "card-mxka1566",
