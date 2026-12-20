@@ -4769,6 +4769,20 @@
       "tags": [],
       "available": true,
       "hallPrice": 3.5
+    },
+    {
+      "id": "card-mxvrhtik",
+      "cat": "popular",
+      "subcat": "سان ترميسو",
+      "subcatAr": "سان ترميسو",
+      "subcatEn": "سان ترميسو",
+      "ar": "سان ترميسو",
+      "en": "سان ترميسو",
+      "descAr": "",
+      "descEn": "",
+      "price": 3,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
