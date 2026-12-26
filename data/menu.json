@@ -1289,17 +1289,17 @@
       "en": "Lemon & Mint",
       "descAr": "",
       "descEn": "",
-      "price": 1,
+      "price": 1.5,
       "tags": [
         "veg"
       ],
       "available": true,
       "large": {
-        "price": 1.5,
+        "price": 2,
         "hallPrice": 2
       },
       "image": "assets/photos/lemon-mint.webp",
-      "hallPrice": 1.5
+      "hallPrice": 2
     },
     {
       "id": "banana-milk",
