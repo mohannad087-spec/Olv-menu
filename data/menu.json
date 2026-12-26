@@ -1797,15 +1797,11 @@
       "en": "Carrot",
       "descAr": "",
       "descEn": "",
-      "price": 1,
+      "price": 1.5,
       "tags": [
         "veg"
       ],
       "available": true,
-      "large": {
-        "price": 1.5,
-        "hallPrice": 2
-      },
       "image": "assets/photos/carrot.webp",
       "hallPrice": 1.5
     },
