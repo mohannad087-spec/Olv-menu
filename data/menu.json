@@ -1893,7 +1893,7 @@
       "tags": [
         "veg"
       ],
-      "available": true,
+      "available": false,
       "large": {
         "price": 1.5,
         "hallPrice": 2
