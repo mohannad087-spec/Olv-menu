@@ -1113,17 +1113,17 @@
       "en": "Mango Farghali",
       "descAr": "",
       "descEn": "",
-      "price": 1.5,
+      "price": 2,
       "tags": [
         "veg"
       ],
       "available": true,
       "large": {
-        "price": 2,
+        "price": 2.5,
         "hallPrice": 2.5
       },
       "image": "assets/photos/mango-farghali.webp",
-      "hallPrice": 2
+      "hallPrice": 2.5
     },
     {
       "id": "mango-strawberry",
