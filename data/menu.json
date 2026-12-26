@@ -1308,12 +1308,8 @@
         "veg"
       ],
       "available": true,
-      "large": {
-        "price": 2,
-        "hallPrice": 2
-      },
       "image": "assets/photos/banana-milk.webp",
-      "hallPrice": 1.5
+      "hallPrice": 2
     },
     {
       "id": "banana-milk-dates",
