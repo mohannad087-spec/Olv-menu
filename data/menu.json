@@ -4889,6 +4889,20 @@
       "price": 2.5,
       "tags": [],
       "available": true
+    },
+    {
+      "id": "card-my8l7i2h",
+      "cat": "shisha",
+      "subcat": "سلوم نخله",
+      "subcatAr": "سلوم نخله",
+      "subcatEn": "سلوم نخله",
+      "ar": "سلوم نخله",
+      "en": "سلوم نخله",
+      "descAr": "",
+      "descEn": "",
+      "price": 2.75,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
