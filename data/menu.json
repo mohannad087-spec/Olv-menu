@@ -4920,6 +4920,20 @@
       "price": 7,
       "tags": [],
       "available": true
+    },
+    {
+      "id": "card-57bcb455-9dfa-4deb-8ce6-e119fe0d1b69",
+      "cat": "popular",
+      "subcat": "سيرفس دينار",
+      "subcatAr": "سيرفس دينار",
+      "subcatEn": "سيرفس دينار",
+      "ar": "سيرفس دينار",
+      "en": "سيرفس دينار",
+      "descAr": "",
+      "descEn": "",
+      "price": 1,
+      "tags": [],
+      "available": true
     }
   ],
   "shishaOptions": {
