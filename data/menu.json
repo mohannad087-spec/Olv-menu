@@ -4013,7 +4013,10 @@
       "price": 1.5,
       "tags": [],
       "optionProfile": "sandwich",
-      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/sn-hotdog-mws6hwaz.jpg"
+      "image": "https://usogbwgjnbcaduqcqxqc.supabase.co/storage/v1/object/public/item-images/sn-hotdog-mws6hwaz.jpg",
+      "meal": {
+        "price": 2.5
+      }
     },
     {
       "id": "soft-pepsi",
@@ -4901,6 +4904,20 @@
       "descAr": "",
       "descEn": "",
       "price": 2.75,
+      "tags": [],
+      "available": true
+    },
+    {
+      "id": "card-b968ac9f-f0b4-409e-a8d1-76ea9cd79bcd",
+      "cat": "cakes",
+      "subcat": "قالب كيك",
+      "subcatAr": "قالب كيك",
+      "subcatEn": "قالب كيك",
+      "ar": "قالب كيك",
+      "en": "قالب كيك",
+      "descAr": "",
+      "descEn": "",
+      "price": 7,
       "tags": [],
       "available": true
     }
